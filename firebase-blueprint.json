@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "Batch": {
+      "title": "Batch",
+      "description": "A group of students in a specific academic year.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "academicYear": { "type": "string" },
+        "description": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "academicYear", "teacherId"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A student enrolled in a batch.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "batchId": { "type": "string" },
+        "contactInfo": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "rollNumber", "batchId"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "A global or batch-specific subject.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "isGlobal": { "type": "boolean" },
+        "curriculumType": { "type": "string" },
+        "weight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "A chapter within a subject.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "weight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subjectId"]
+    },
+    "Topic": {
+      "title": "Topic",
+      "description": "A topic within a chapter.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "chapterId": { "type": "string" },
+        "weight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "chapterId"]
+    },
+    "Subtopic": {
+      "title": "Subtopic",
+      "description": "A subtopic within a topic.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "topicId": { "type": "string" },
+        "weight": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "topicId"]
+    },
+    "Assessment": {
+      "title": "Assessment",
+      "description": "An evaluation task (CW, HW, Exam).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "subtopicId": { "type": "string" },
+        "type": { "type": "string", "enum": ["CW", "HW", "Exam"] },
+        "date": { "type": "string", "format": "date" },
+        "maxMarks": { "type": "number" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subtopicId", "type", "date", "maxMarks"]
+    },
+    "Mark": {
+      "title": "Mark",
+      "description": "Score obtained by a student in an assessment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "assessmentId": { "type": "string" },
+        "marksObtained": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "assessmentId", "marksObtained", "maxMarks"]
+    },
+    "Attendance": {
+      "title": "Attendance",
+      "description": "Daily attendance record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "studentId": { "type": "string" },
+        "subjectId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["present", "absent", "late"] }
+      },
+      "required": ["studentId", "subjectId", "date", "status"]
+    }
+  },
+  "firestore": {
+    "/batches/{batchId}": { "schema": "Batch", "description": "Batches managed by teachers." },
+    "/students/{studentId}": { "schema": "Student", "description": "Students in batches." },
+    "/subjects/{subjectId}": { "schema": "Subject", "description": "Subjects in batches." },
+    "/chapters/{chapterId}": { "schema": "Chapter", "description": "Chapters in subjects." },
+    "/topics/{topicId}": { "schema": "Topic", "description": "Topics in chapters." },
+    "/subtopics/{subtopicId}": { "schema": "Subtopic", "description": "Subtopics in topics." },
+    "/assessments/{assessmentId}": { "schema": "Assessment", "description": "Assessments in subtopics." },
+    "/marks/{markId}": { "schema": "Mark", "description": "Student marks." },
+    "/attendance/{attendanceId}": { "schema": "Attendance", "description": "Attendance records." }
+  }
+}
